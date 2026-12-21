@@ -13,7 +13,7 @@ main { width: min(1240px, 92%); margin: 0 auto 4rem; }
 header, form, button, .switch, footer { display: flex; align-items: center; }
 header { padding: 42px 0 30px; gap: 18px; }
 h1 { font: normal clamp(2.8rem, 5vw, 4.6rem)/1.1 var(--serif); letter-spacing: -.055em; margin: 0; }
-.mark, strong, a { color: var(--blue); }
+strong, a { color: var(--blue); }
 output { color: var(--muted); font-size: .93rem; }
 button, select { background: transparent; color: inherit; font: inherit; border: 0; cursor: pointer; }
 button { padding: 0; gap: .5rem; justify-content: center; }
@@ -73,7 +73,6 @@ footer { padding: 12px 20px; gap: 20px; flex-wrap: wrap; font-size: .9rem; }
 @media (max-width: 860px) {
   header { gap: 10px; padding: 25px 0 18px; flex-wrap: wrap; }
   h1 { font-size: clamp(2rem, 8vw, 2.7rem); }
-  .mark { width: 36px; height: 44px; }
   table, tbody { display: block; }
   thead { display: none; }
   tr { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; padding: 20px 0; }
