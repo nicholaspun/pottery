@@ -1,0 +1,177 @@
+# Run 'uv run catalog.py sync' after adding photos. Keep the keys as written.
+# See materials.yml for IDs. Example only: stains: {6026: 0.05, 6600: 0.2}
+# Enter fractions (0.05 = 5%, 0.2 = 20%). Use null for an unknown amount.
+# Glaze examples: clear, charcoal@v2, unglazed. Leave blank if unknown.
+
+202612-MONOCUP-001:
+  clay_body: Porcelain
+  stains: {
+    6485: 0.2
+  }
+  glaze: satin-white
+
+202612-MONOCUP-002:
+  clay_body: Porcelain
+  stains: {
+    6020: 0.2
+  }
+  glaze: peppa-pink
+
+202612-MONOCUP-003:
+  clay_body: Porcelain
+  stains: {
+    6121: 0.2
+  }
+  glaze: satin-white
+
+202612-MONOCUP-004:
+  clay_body: Porcelain
+  stains: {
+    6308: 0.05
+  }
+  glaze: lapis
+
+202612-MONOCUP-005:
+  clay_body: Porcelain
+  stains: {
+    6315: 0.05
+  }
+  glaze: satin-white
+
+202612-MONOCUP-006:
+  clay_body: Porcelain
+  stains: {
+    6126: 0.05
+  }
+  glaze: brownie
+
+202612-MONOCUP-007:
+  clay_body: Porcelain
+  stains: {
+    6201: 0.05
+  }
+  glaze: peridot
+
+202612-MONOCUP-008:
+  clay_body: Porcelain
+  stains: {
+    6307: 0.05
+  }
+  glaze: nicks-jeans
+
+202612-MONOCUP-009:
+  clay_body: Porcelain
+  stains: {
+    6026: 0.05
+  }
+  glaze: peppa-pink
+
+202612-MONOCUP-010:
+  clay_body: Porcelain
+  stains: {
+    6600: 0.05
+  }
+  glaze: charcoal@v2
+
+202612-TREE-001:
+  clay_body: Porcelain
+  stains: {
+    6026: 0.05,
+    6600: 0.05,
+  }
+  glaze: clear
+
+202612-TREE-002:
+  clay_body: Porcelain
+  stains: {
+    6026: 0.05,
+    6600: 0.05,
+  }
+  glaze: clear
+
+202612-TREE-003:
+  clay_body: Porcelain
+  stains: {
+    6026: 0.05,
+    6600: 0.05,
+    6307: 0.05
+  }
+  glaze: clear
+
+202612-TREE-004:
+  clay_body: Porcelain
+  stains: {
+    6600: 0.05,
+    6307: 0.05
+  }
+  glaze: clear
+
+202612-TREE-005:
+  clay_body: Porcelain
+  stains: {
+    6026: 0.05,
+  }
+  glaze: clear
+
+202612-TREE-006:
+  clay_body: Porcelain
+  stains: {
+    6307: 0.05
+  }
+  glaze: clear
+
+202612-TREE-007:
+  clay_body: Porcelain
+  stains: {
+    6308: 0.05,
+    6201: 0.05,
+  }
+  glaze: clear
+
+202612-TREE-008:
+  clay_body: Porcelain
+  stains: {
+    6600: 0.05,
+  }
+  glaze: clear
+
+202612-VASE-001:
+  clay_body: Porcelain
+  stains:  {
+    6026: 0.05,
+    6307: 0.05
+  }
+  glaze: clear
+
+202612-VASE-002:
+  clay_body: Porcelain
+  stains:  {
+    6026: 0.05,
+    6600: 0.05,
+    6307: 0.05
+  }
+  glaze: clear
+
+202612-VASE-003:
+  clay_body: Porcelain
+  stains: {
+    6020: 0.2,
+    6121: 0.2,
+    6126: 0.05,
+    6201: 0.05,
+    6308: 0.05,
+    6315: 0.05,
+    6485: 0.2
+  }
+  glaze: clear
+
+202612-VASE-004:
+  clay_body: [
+    Porcelain,
+    Smooth Red
+  ]
+  stains: {
+    6121: 0.2,
+    6485: 0.2
+  }
+  glaze: clear

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Materials · Pottery Index</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    {% include "mark.html" %}
+    <h1>Materials</h1>
+    <a class="nav" href="index.html">← Pottery Index</a>
+  </header>
+  <section id="stains">
+    <h2>Mason stains</h2>
+    <p>
+      Each stain percentage in the Pottery Index is based on the clay’s starting weight.
+      For example, 0.25 lb of stain added to 5 lb of clay is listed as 5%.<br>
+      Swatches from <a href="https://www.sheffield-pottery.com/pages/find-your-mason-stain">Sheffield Pottery</a>. Fired colors vary with the clay, concentration and firing.
+    </p>
+    <ul class="palette">
+      {% for code, stain in stains.items() %}
+      <li id="stain-{{ code }}">
+        {% set count = stain_counts[code] %}
+        <a class="sample"{% if count %} href="index.html#stain={{ code | urlencode }}"{% endif %}>
+          <span class="swatch" {% if stain.color is defined %}style="background:{{ stain.color }}"{% endif %}></span>
+          <small>#{{ stain.number }}{{ stain.suffix }}</small>
+          {{ stain.name }}
+          {% if stain.alias is defined %}<span class="alias">({{ stain.alias }})</span>{% endif %}
+          <span class="uses">{% if count %}View {{ count }} {{ "piece" if count == 1 else "pieces" }} →{% else %}No pieces yet{% endif %}</span>
+        </a>
+        {% if stain.purchased_on is defined %}
+        <div class="purchase">Purchased <time datetime="{{ stain.purchased_on }}">{{ stain.purchased_on.strftime('%b %d, %Y') }}</time></div>
+        {% endif %}
+        {% if stain.url is defined %}
+        <a class="supplier" href="{{ stain.url }}">Sheffield Pottery ↗</a>
+        {% endif %}
+        {% if stain.archived_blend is defined %}
+        <details>
+          <summary>Archived blend</summary>
+          <p>Mason’s reference recipe for this stain. The mix in this bag is unconfirmed.</p>
+          <dl>
+            {% for component, amount in stain.archived_blend.items() %}
+            <dt>#{{ component }}</dt><dd>{{ amount }}%</dd>
+            {% endfor %}
+          </dl>
+          <a href="https://www.masoncolor.com/mason-stains/archived-formulas">Mason’s archive ↗</a>
+        </details>
+        {% endif %}
+        {% if stain.note is defined %}<small>{{ stain.note }}</small>{% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% if clays %}
+  <section id="clays">
+    <h2>Clay bodies &amp; slip</h2>
+    <p>From <a href="https://sadfriendsceramics.com/pages/laurels-commissary">Laurel’s Commissary</a> at Sad Friends Ceramics.</p>
+    <ul class="clays">
+      {% for name, clay in clays.items() %}
+      <li>
+        {% if clay.url is defined %}
+        <a href="{{ clay.url }}">{{ name }} ↗</a>
+        {% else %}
+        <span>{{ name }}</span>
+        {% endif %}
+        {% if clay.note is defined %}<span class="clay-note">{{ clay.note }}</span>{% endif %}
+        {% set count = clay_counts[name] %}
+        {% if count %}
+        <a class="uses" href="index.html#clay={{ name | urlencode }}">View {{ count }} {{ "piece" if count == 1 else "pieces" }} →</a>
+        {% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+  {% if glazes %}
+  <section id="glazes">
+    <h2>Studio glazes</h2>
+    <ul class="versions">
+      {% for ref, glaze in glazes.items() %}
+      <li id="glaze-{{ ref }}">
+        <a href="#glaze-{{ ref }}">{{ glaze.display }}</a>
+        {% if glaze.note %}<span>{{ glaze.note }}</span>{% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+</main>
+</body>
+</html>

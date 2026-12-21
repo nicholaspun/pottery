@@ -1,0 +1,118 @@
+# Names from the receipts. Sheffield names are included where they differ.
+# Swatch colors and product links from https://www.sheffield-pottery.com/pages/find-your-mason-stain
+# Checked 2026-12-20. Keep the original keys when a name or URL changes.
+# Original reference data in snapshots/2026-12-20.md.
+# For a different mix or batch under the same number add a key like "6026@v2".
+# Optional note fields are public. Keep the original entry for existing pieces.
+stains:
+  "6009":
+    name: Coral
+    archived_blend: {6001: 58, 6003: 8, 6404: 19, 6700: 15}
+    purchased_on: 2026-09-17
+    color: "#e46189"
+    url: https://www.sheffield-pottery.com/products/mason-stain-6009-coral-quarter-pound-m6009qp
+  "6020":
+    name: Manganese Alumina Pink
+    purchased_on: 2026-11-12
+    color: "#deabba"
+    url: https://www.sheffield-pottery.com/products/mason-stain-6020-manganese-alumina-pink-quarter-p-m6020qp
+  "6026":
+    name: Lobster
+    purchased_on: 2026-09-17
+    color: "#d34833"
+    url: https://www.sheffield-pottery.com/products/mason-stain-6026-lobster-quarter-pound-m6026qp
+  "6121":
+    name: Saturn Orange
+    purchased_on: 2026-11-12
+    color: "#f6b784"
+    url: https://www.sheffield-pottery.com/products/mason-stain-6121-saturn-orange-quarter-pound-m6121qp
+  "6126":
+    name: Hazelnut
+    purchased_on: 2026-11-12
+    color: "#81341a"
+    url: https://www.sheffield-pottery.com/products/mason-stain-6126-hazelnut-quarter-pound-m6126qp
+  "6201":
+    name: Celadon
+    purchased_on: 2026-11-12
+    color: "#446b6a"
+    url: https://www.sheffield-pottery.com/products/mason-stain-6201-celadon-quarter-pound-m6201qp
+  "6307":
+    name: Pastel
+    archived_blend: {6308: 16, 6700: 84}
+    purchased_on: 2026-09-17
+    alias: Pastel Blue
+    color: "#8b8bbf"
+    url: https://www.sheffield-pottery.com/products/mason-stain-6307-pastel-quarter-pound-m6307qp
+  "6308":
+    name: Delphinium
+    purchased_on: 2026-11-12
+    color: "#312853"
+    url: https://www.sheffield-pottery.com/products/mason-stain-6308-delphinium-quarter-pound-m6308qp
+  "6315":
+    name: Zirconium Vanadium Blue
+    purchased_on: 2026-11-12
+    color: "#3c8dc2"
+    url: https://www.sheffield-pottery.com/products/mason-stain-6315-zirconium-vanadium-bue-m6315qp
+  "6410":
+    name: Canary Yellow
+    purchased_on: 2026-09-17
+    color: "#f0cb00"
+    url: https://www.sheffield-pottery.com/products/mason-stain-6410-canary-yellow-quarter-pound-m6410qp
+  "6485":
+    name: Titanium Yellow
+    purchased_on: 2026-11-12
+    color: "#e6bf5a"
+    url: https://www.sheffield-pottery.com/products/mason-stain-6485-titanium-yellow-quarter-pound-m6485qp
+  "6600":
+    name: Black
+    purchased_on: 2026-09-17
+    alias: Best Black
+    color: "#272528"
+    url: https://www.sheffield-pottery.com/products/mason-stain-6600-black-quarter-pound-m6600qp
+
+# For a versioned glaze, use the ID and version in pieces.yml (e.g. charcoal@v2).
+glazes:
+  brownie:
+    name: Brownie 2.0
+  charcoal:
+    name: Charcoal
+    versions:
+      v1:
+      v2: Mixed December 2026
+  clear:
+    name: Clear
+  lapis:
+    name: Lapis
+  nicks-jeans:
+    name: Nick's Jeans
+  peppa-pink:
+    name: Peppa Pink
+  peridot:
+    name: Peridot
+  satin-white:
+    name: Satin White
+
+# Sad Friends Ceramics, Laurel's Commissary, checked 2026-12-20.
+# Use these names directly in clay_body, either alone or in a list.
+clays:
+  Porcelain:
+    note: Clay Planet · Cone 6
+    url: https://sadfriendsceramics.com/products/icelia-porcelain-clay?variant=47701696577757
+  B-mix:
+    note: WC-401 · Cone 5
+    url: https://sadfriendsceramics.com/products/b-mix?variant=48002890924253
+  B-Mix w/ Grog:
+    note: WC-436 · Cone 5–6
+    url: https://sadfriendsceramics.com/products/b-mix-w-grog?variant=68779961057501
+  Moroccan Sand:
+    note: Light beige in oxidation · Cone 5
+    url: https://sadfriendsceramics.com/products/moroccan-sand?variant=48002892726493
+  Reclaim:
+    note: Studio reclaim
+    url: https://sadfriendsceramics.com/products/sad-friends-special?variant=68779926880477
+  Smooth Red:
+    note: Clay Planet · Cone 5–6
+    url: https://sadfriendsceramics.com/products/smooth-red-clay?variant=47701800288477
+  Speckled Buff:
+    note: Tan to brown in oxidation
+    url: https://sadfriendsceramics.com/products/speckled-buff-clay?variant=68779715625181

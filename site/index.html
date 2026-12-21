@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pottery Index</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="catalog.js" defer></script>
+</head>
+<body>
+<main>
+  <header>
+    {% include "mark.html" %}
+    <h1>Pottery Index</h1>
+    <a class="nav" href="materials.html">Materials</a>
+    <output aria-live="polite">{{ pieces|length }} pieces</output>
+    <div class="switch" role="group" aria-label="Display" hidden>
+      <button aria-label="Table" title="Table" aria-pressed="true"><svg viewBox="0 0 20 20"><path d="M2 4h16M2 10h16M2 16h16"/></svg></button>
+      <button aria-label="Gallery" title="Gallery" aria-pressed="false"><svg viewBox="0 0 20 20"><path d="M2 2h6v6H2zM12 2h6v6h-6zM2 12h6v6H2zM12 12h6v6h-6z"/></svg></button>
+    </div>
+  </header>
+  <form aria-label="Filter pottery" hidden>
+    {% for id, title, options in filters %}
+    <select aria-label="{{ title }}" name="{{ id }}"{% if not options %} disabled title="No values recorded yet"{% endif %}>
+      <option value="">{{ title }}</option>
+      {% for value, text in options %}
+      <option value="{{ value }}">{{ text }}</option>
+      {% endfor %}
+    </select>
+    {% endfor %}
+    <button type="button"><svg viewBox="0 0 20 20"><path d="M3 3v6h6M3 9a7 7 0 1 1 1.5 6"/></svg>Reset</button>
+  </form>
+  <table aria-label="Pottery">
+    <thead>
+      <tr><th>Side</th><th>Bottom</th><th>Piece</th><th>Mason stain</th><th>Glaze</th><th>Clay body</th></tr>
+    </thead>
+    <tbody>
+      {% for p in pieces %}
+      <tr data-body="{{ p.body }}" data-clays='{{ p.clays|tojson }}' data-glaze="{{ p.glaze or '' }}" data-stains='{{ p.stains|tojson }}'>
+        {% for view, label in [('A', 'side'), ('B', 'bottom')] %}
+        <td class="photo {{ label }}">
+          {% if view in p.views %}
+          <a href="images/{{ p.key }}-{{ view }}-full.webp" data-preview="images/{{ p.key }}-{{ view }}.webp">
+            <img loading="lazy" src="images/{{ p.key }}-{{ view }}-thumb.webp" alt="{{ p.key }} · {{ label }}">
+          </a>
+          {% endif %}
+        </td>
+        {% endfor %}
+        <th scope="row">{{ p.body|title }} {{ p.number }}<small>{{ p.month[:4] }} / {{ p.month[4:] }}</small></th>
+        <td data-label="Mason stain">
+          {% for code, percent in p.stains.items() %}
+          {% set stain = stains[code] %}
+          <div class="ingredient">
+            {% if stain.color is defined %}<i style="background:{{ stain.color }}"></i>{% endif %}
+            <a href="{{ stain.url | default('materials.html#stain-' ~ code) }}">{{ stain.display }}</a>
+            {% if percent is not none %}<strong>{{ percent }}%</strong>{% endif %}
+          </div>
+          {% else %}
+          <span class="blank">—</span>
+          {% endfor %}
+        </td>
+        <td data-label="Glaze">
+          {% if p.glaze == 'unglazed' %}
+          Unglazed
+          {% elif p.glaze %}
+          {% set glaze = glazes[p.glaze] %}
+          <a href="materials.html#glaze-{{ p.glaze }}">{{ glaze.display }}</a>
+          {% else %}
+          <span class="blank">—</span>
+          {% endif %}
+        </td>
+        <td data-label="Clay body">
+          {% for clay in p.clays %}
+          <div>
+            {% if clay in clays and clays[clay].url is defined %}
+            <a href="{{ clays[clay].url }}">{{ clay }}</a>
+            {% else %}
+            {{ clay }}
+            {% endif %}
+          </div>
+          {% endfor %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <p id="empty" hidden>No pieces match these filters. Try resetting them.</p>
+</main>
+<dialog aria-labelledby="caption">
+  <img alt="">
+  <footer>
+    <span id="caption"></span>
+    <button id="flip"></button>
+    <a target="_blank" rel="noopener" id="full">Full resolution ↗</a>
+    <button autofocus aria-label="Close" id="close">×</button>
+  </footer>
+</dialog>
+</body>
+</html>
