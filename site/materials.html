@@ -56,12 +56,13 @@
       {% endfor %}
     </ul>
   </section>
-  {% if clays %}
+  {% set used_clays = clays | select("in", clay_counts) | list %}
+  {% if used_clays %}
   <section id="clays">
     <h2>Clay bodies &amp; slip</h2>
-    <p>From <a href="https://sadfriendsceramics.com/pages/laurels-commissary">Laurel’s Commissary</a> at Sad Friends Ceramics.</p>
     <ul class="clays">
-      {% for name, clay in clays.items() %}
+      {% for name in used_clays %}
+      {% set clay = clays[name] %}
       <li>
         {% if clay.url is defined %}
         <a href="{{ clay.url }}">{{ name }} ↗</a>
@@ -70,9 +71,7 @@
         {% endif %}
         {% if clay.note is defined %}<span class="clay-note">{{ clay.note }}</span>{% endif %}
         {% set count = clay_counts[name] %}
-        {% if count %}
         <a class="uses" href="./#clay={{ name | urlencode }}">View {{ count }} {{ "piece" if count == 1 else "pieces" }} →</a>
-        {% endif %}
       </li>
       {% endfor %}
     </ul>

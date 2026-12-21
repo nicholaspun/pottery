@@ -52,7 +52,8 @@ might have this entry in `pieces.yml` with the current glaze list.
   of the order you enter them. The stain and percentage filters match the same ingredient.
 - Use `stains: {}` for no recorded stains. Leave `glaze:` blank when unknown.
   Use `glaze: unglazed` for a known bare piece.
-- Filters list materials used on pieces. The Materials page shows the full collection.
+- Filters list materials used on pieces. The Materials page shows all stains
+  and glazes, plus the clays used on at least one piece.
   Select a swatch with a piece count to see matching pieces, or use the separate
   Sheffield link for the product page. Copy the filtered URL to share the selection.
   Select any photo to enlarge it or switch views.
