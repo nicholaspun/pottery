@@ -116,3 +116,9 @@ clays:
   Speckled Buff:
     note: Tan to brown in oxidation
     url: https://sadfriendsceramics.com/products/speckled-buff-clay?variant=68779715625181
+
+# Keep the filename codes on the left so shared filters continue to work.
+body_types:
+  MONOCUP: Monochromatic Cup
+  TREE: Christmas Tree
+  VASE: Vase

@@ -38,17 +38,19 @@
     </thead>
     <tbody>
       {% for p in pieces %}
+      {% set piece_name = body_names[p.body] ~ ' ' ~ p.number %}
+      {% set month = p.month[:4] ~ ' / ' ~ p.month[4:] %}
       <tr data-body="{{ p.body }}" data-clays='{{ p.clays|tojson }}' data-glaze="{{ p.glaze or '' }}" data-stains='{{ p.stains|tojson }}'>
         {% for view, label in [('A', 'side'), ('B', 'bottom')] %}
         <td class="photo {{ label }}">
           {% if view in p.views %}
           <a href="images/{{ p.key }}-{{ view }}-full.webp" data-preview="images/{{ p.key }}-{{ view }}.webp">
-            <img loading="lazy" src="images/{{ p.key }}-{{ view }}-thumb.webp" alt="{{ p.key }} · {{ label }}">
+            <img loading="lazy" src="images/{{ p.key }}-{{ view }}-thumb.webp" alt="{{ piece_name }} · {{ month }} · {{ label }}">
           </a>
           {% endif %}
         </td>
         {% endfor %}
-        <th scope="row">{{ p.body|title }} {{ p.number }}<small>{{ p.month[:4] }} / {{ p.month[4:] }}</small></th>
+        <th scope="row">{{ piece_name }}<small>{{ month }}</small></th>
         <td data-label="Mason stain">
           {% for code, percent in p.stains.items() %}
           {% set stain = stains[code] %}

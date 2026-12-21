@@ -82,10 +82,15 @@ def label(value):
 
 def read_materials(path):
     data = YAML(typ="safe").load(path)
-    if not isinstance(data, dict) or data.keys() != {"stains", "glazes", "clays"}:
-        raise ValueError("materials.yml needs stains, glazes and clays mappings.")
+    if not isinstance(data, dict) or data.keys() - {"body_types"} != {"stains", "glazes", "clays"}:
+        raise ValueError("Expected stains, glazes, clays and optional body_types in materials.yml.")
     if not all(isinstance(group, dict) for group in data.values()):
-        raise TypeError("Expected mappings for stains, glazes and clays in materials.yml.")
+        raise TypeError("Each section of materials.yml must be a mapping.")
+
+    body_types = data.get("body_types", {})
+    for code, name in body_types.items():
+        if not label(code) or not re.fullmatch(r"[A-Za-z0-9_-]+", code) or not label(name):
+            raise ValueError(f"Expected a filename code and display name for body type {code!r}.")
 
     stains = {}
     for number, item in data["stains"].items():
@@ -175,7 +180,7 @@ def read_materials(path):
         if "url" in item and not re.fullmatch(r"https://[^/\s]+/\S*", str(item["url"])):
             raise ValueError(f"Expected an HTTPS product URL for clay {name}")
     glazes = dict(sorted(glazes.items(), key=lambda pair: pair[1]["name"].casefold()))
-    return stains, glazes, data["clays"]
+    return stains, glazes, data["clays"], body_types
 
 
 def glaze_options(glazes, used):
@@ -305,14 +310,16 @@ def build(photos, notes):
     missing = photos.keys() - notes.keys()
     if missing:
         raise ValueError("Run 'uv run catalog.py sync' for " + ", ".join(sorted(missing)))
-    stains, glazes, clays = read_materials(ROOT / "materials.yml")
+    stains, glazes, clays, body_types = read_materials(ROOT / "materials.yml")
     pieces = [piece(key, views, notes[key], stains, glazes) for key, views in photos.items()]
     pieces.sort(key=lambda p: p["month"], reverse=True)
+    body_codes = sorted({p["body"] for p in pieces})
+    body_names = {code: body_types.get(code, code.title()) for code in body_codes}
     stain_counts = Counter(code for p in pieces for code in p["stains"])
     clay_counts = Counter(clay for p in pieces for clay in p["clays"])
     amounts = sorted({n for p in pieces for n in p["stains"].values() if n is not None})
     filters = [
-        ("body", "Body type", [(b, b.title()) for b in sorted({p["body"] for p in pieces})]),
+        ("body", "Body type", sorted(body_names.items(), key=lambda pair: pair[1].casefold())),
         ("stain", "Mason stain", [(c, stains[c]["display"]) for c in sorted(stain_counts)]),
         ("percent", "Stain %", [(n, f"{n}%") for n in amounts]),
         ("glaze", "Glaze", glaze_options(glazes, {p["glaze"] for p in pieces if p["glaze"]})),
@@ -339,6 +346,7 @@ def build(photos, notes):
             share_height=height,
             share_alt=SHARE_ALT,
             pieces=pieces,
+            body_names=body_names,
             filters=filters,
             stains=dict(sorted(stains.items())),
             glazes=glazes,

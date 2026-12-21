@@ -2,7 +2,7 @@
 
 Each row is one piece. The filenames supply the month, body type, ID and views.
 [pieces.yml](pieces.yml) records each piece's clay bodies, stains and glaze.
-[materials.yml](materials.yml) holds studio clay names and links, stain details and glaze versions.
+[materials.yml](materials.yml) holds body type names, studio clay names and links, stain details and glaze versions.
 
 ## Edit and preview
 
@@ -22,6 +22,11 @@ Stop the server with Ctrl+C. Run `uv run catalog.py build` for a one-time
 static build in `_site/`. Live reload runs only on the local preview server.
 
 ## Record a piece
+
+To rename a body type, edit its display name under `body_types` in `materials.yml`.
+For example, `MONOCUP: Monochromatic Cup` displays **Monochromatic Cup 001**
+while keeping the filenames, piece IDs and shared links like `#body=MONOCUP`
+intact. Codes without a mapping display in title case.
 
 For example, a piece with two stains and the first version of a studio glaze
 might have this entry in `pieces.yml` with the current glaze list.
