@@ -3,7 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Materials · Pottery Index</title>
+  {% set title = "Materials · Pottery Index" %}
+  {% set description = "Browse the Mason stains, clay bodies and studio glazes used in the Pottery Index." %}
+  {% include "share.html" %}
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -11,7 +13,7 @@
   <header>
     {% include "mark.html" %}
     <h1>Materials</h1>
-    <a class="nav" href="index.html">← Pottery Index</a>
+    <a class="nav" href="./">← Pottery Index</a>
   </header>
   <section id="stains">
     <h2>Mason stains</h2>
@@ -24,7 +26,7 @@
       {% for code, stain in stains.items() %}
       <li id="stain-{{ code }}">
         {% set count = stain_counts[code] %}
-        <a class="sample"{% if count %} href="index.html#stain={{ code | urlencode }}"{% endif %}>
+        <a class="sample"{% if count %} href="./#stain={{ code | urlencode }}"{% endif %}>
           <span class="swatch" {% if stain.color is defined %}style="background:{{ stain.color }}"{% endif %}></span>
           <small>#{{ stain.number }}{{ stain.suffix }}</small>
           {{ stain.name }}
@@ -69,7 +71,7 @@
         {% if clay.note is defined %}<span class="clay-note">{{ clay.note }}</span>{% endif %}
         {% set count = clay_counts[name] %}
         {% if count %}
-        <a class="uses" href="index.html#clay={{ name | urlencode }}">View {{ count }} {{ "piece" if count == 1 else "pieces" }} →</a>
+        <a class="uses" href="./#clay={{ name | urlencode }}">View {{ count }} {{ "piece" if count == 1 else "pieces" }} →</a>
         {% endif %}
       </li>
       {% endfor %}
@@ -90,5 +92,13 @@
   </section>
   {% endif %}
 </main>
+<script>
+  // Opening the build from disk needs an explicit file instead of a directory.
+  if (location.protocol === "file:") {
+    for (const link of document.querySelectorAll('a[href^="./"]')) {
+      link.href = "index.html" + link.hash;
+    }
+  }
+</script>
 </body>
 </html>

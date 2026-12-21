@@ -1,3 +1,8 @@
+// Keep existing bookmarks and filtered links on the short Pages URL.
+if (location.protocol !== "file:" && location.pathname.endsWith("/index.html")) {
+  history.replaceState(null, "", "./" + location.search + location.hash);
+}
+
 const form = document.querySelector("form");
 const rows = Array.from(document.querySelectorAll("tbody tr"));
 const count = document.querySelector("output");

@@ -21,6 +21,9 @@ from ruamel.yaml.error import YAMLError
 ROOT = Path(__file__).resolve().parent
 NOTES = ROOT / "pieces.yml"
 OUTPUT = ROOT / "_site"
+BASE_URL = "https://nicholaspun.github.io/pottery/"
+SHARE_PIECE = "202612-VASE-003"
+SHARE_ALT = "Vase 003, a porcelain vase with swirling bands of blue, coral and gold."
 PHOTO = re.compile(r"(\d{4}(?:0[1-9]|1[0-2]))-([A-Za-z0-9_-]+)-([A-Za-z0-9]+)-([AB])")
 HEADER = """# Run 'uv run catalog.py sync' after adding photos. Keep the keys as written.
 # See materials.yml for IDs. Example only: stains: {6026: 0.05, 6600: 0.2}
@@ -286,6 +289,18 @@ def export_photo(source, dest):
             )
 
 
+def export_share_image(source):
+    target = OUTPUT / "images" / f"{source.stem}-share.jpg"
+    target.parent.mkdir(parents=True, exist_ok=True)
+    if not target.exists() or target.stat().st_mtime_ns < source.stat().st_mtime_ns:
+        with Image.open(source) as image:
+            image = ImageOps.exif_transpose(image)
+            image.thumbnail((1200, 1200), Image.Resampling.LANCZOS)
+            image.convert("RGB").save(target, quality=90, icc_profile=image.info.get("icc_profile"))
+    with Image.open(target) as image:
+        return target.relative_to(OUTPUT).as_posix(), image.width, image.height
+
+
 def build(photos, notes):
     missing = photos.keys() - notes.keys()
     if missing:
@@ -310,8 +325,19 @@ def build(photos, notes):
         trim_blocks=True,
         lstrip_blocks=True,
     )
+    if SHARE_PIECE not in photos:
+        raise ValueError(
+            f"Missing sharing photo for {SHARE_PIECE}. Update SHARE_PIECE in catalog.py."
+        )
+    share_image, width, height = export_share_image(photos[SHARE_PIECE]["A"])
     pages = {
         name: templates.get_template(name).render(
+            base_url=BASE_URL,
+            page_path="" if name == "index.html" else name,
+            share_image=share_image,
+            share_width=width,
+            share_height=height,
+            share_alt=SHARE_ALT,
             pieces=pieces,
             filters=filters,
             stains=dict(sorted(stains.items())),

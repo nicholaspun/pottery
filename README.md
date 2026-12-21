@@ -138,6 +138,12 @@ The table loads 480 px thumbnails. The viewer uses 1600 px previews and links to
 full-resolution WebP files. Imported WebP files are copied as-is for full resolution.
 The original JPGs already in Git history still contribute to clone size.
 
+## Link previews
+
+Both pages use the side photo of Vase 003 for shared links. To change it,
+set `SHARE_PIECE` and `SHARE_ALT` in `catalog.py` and rebuild. The build creates
+a JPEG for sharing. Update `BASE_URL` if the published site moves.
+
 ## TODO
 
 - [ ] Move full-resolution images to external storage and update the viewer links.
