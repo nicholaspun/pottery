@@ -1,4 +1,4 @@
-# Pottery Index
+# Nick's Pottery Wares
 
 Each row is one piece. The filenames supply the month, body type, ID and views.
 [pieces.yml](pieces.yml) records each piece's clay bodies, stains and glaze.
