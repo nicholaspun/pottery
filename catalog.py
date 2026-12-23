@@ -317,12 +317,13 @@ def build(photos, notes):
     body_names = {code: body_types.get(code, code.title()) for code in body_codes}
     stain_counts = Counter(code for p in pieces for code in p["stains"])
     clay_counts = Counter(clay for p in pieces for clay in p["clays"])
+    used_glazes = {p["glaze"] for p in pieces if p["glaze"]}
     amounts = sorted({n for p in pieces for n in p["stains"].values() if n is not None})
     filters = [
         ("body", "Body type", sorted(body_names.items(), key=lambda pair: pair[1].casefold())),
         ("stain", "Mason stain", [(c, stains[c]["display"]) for c in sorted(stain_counts)]),
         ("percent", "Stain %", [(n, f"{n}%") for n in amounts]),
-        ("glaze", "Glaze", glaze_options(glazes, {p["glaze"] for p in pieces if p["glaze"]})),
+        ("glaze", "Glaze", glaze_options(glazes, used_glazes)),
         ("clay", "Clay body", [(c, c) for c in sorted(clay_counts)]),
     ]
     templates = Environment(
@@ -350,6 +351,7 @@ def build(photos, notes):
             filters=filters,
             stains=dict(sorted(stains.items())),
             glazes=glazes,
+            used_glazes=used_glazes,
             stain_counts=stain_counts,
             clays=clays,
             clay_counts=clay_counts,

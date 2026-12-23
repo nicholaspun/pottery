@@ -82,7 +82,11 @@
     <ul class="versions">
       {% for ref, glaze in glazes.items() %}
       <li id="glaze-{{ ref }}">
-        <a href="#glaze-{{ ref }}">{{ glaze.display }}</a>
+        {% if ref in used_glazes %}
+        <a href="./#glaze={{ ref | urlencode }}">{{ glaze.display }}</a>
+        {% else %}
+        <span>{{ glaze.display }}<span class="uses">No pieces yet</span></span>
+        {% endif %}
         {% if glaze.note %}<span>{{ glaze.note }}</span>{% endif %}
       </li>
       {% endfor %}
